@@ -1,0 +1,109 @@
+:root 
+{ 
+    --bg:rgb(21,20,20);
+    --text:#b9bbbf;
+    color-scheme:dark;
+    box-sizing:border-box;
+    padding-top:env(safe-area-inset-top,0px);
+    padding-bottom:env(safe-area-inset-bottom,0px); 
+}
+
+html, body 
+{ 
+    height:100%;
+    margin:0; 
+}
+
+body 
+{ 
+    display:grid;
+    place-items:center;
+    background:var(--bg); 
+}
+
+h1 
+{
+    margin:0; padding:0 1rem; color:var(--text);
+    font:300 clamp(3rem, 12vw, 7rem)/1.6 Manrope, "Noto Sans Arabic", system-ui, sans-serif;
+    white-space:nowrap;
+}
+
+#word
+{ 
+    position:relative;
+    display:inline-block; 
+}
+
+#word::before, #word::after
+{ 
+    content:attr(data-text);
+    position:absolute;
+    inset:0;
+    opacity:0;
+    pointer-events:none;
+}
+
+.glitch #word
+{ 
+    animation:shake .2s steps(2) infinite; 
+}
+
+.glitch #word::before 
+{ 
+    opacity:.8;
+    color:#777b82; 
+    animation:slice-a .3s steps(3) infinite;
+}
+
+.glitch #word::after 
+{ 
+    opacity:.8;
+    color:#eceef1;
+    animation:slice-b .25s steps(3) infinite; 
+}
+
+.dot 
+{ 
+    visibility:hidden; 
+}
+
+.dot.on 
+{ 
+    visibility:visible; 
+}
+
+.intro
+{ 
+    animation:fadeIn 1.6s ease both;
+}
+
+@media (prefers-reduced-motion: reduce)
+{ 
+    .glitch #word, .glitch #word::before, .glitch #word::after { animation:none; opacity:1; } 
+}
+
+@keyframes shake
+{ 
+    0%   { transform:translate(-2px,1px) skewX(4deg);  }
+    50%  { transform:translate(3px,-1px) skewX(-6deg); } 
+    100% { transform:none;                             } 
+}
+
+@keyframes slice-a 
+{ 
+    0%   { clip-path:inset(10% 0 60% 0); transform:translateX(-7px); }
+    50%  { clip-path:inset(55% 0 20% 0); transform:translateX(5px);  }
+    100% { clip-path:inset(30% 0 45% 0); transform:translateX(-3px); } 
+}
+
+@keyframes slice-b 
+{ 
+    0%   { clip-path:inset(65% 0 10% 0); transform:translateX(6px);  }
+    50%  { clip-path:inset(20% 0 55% 0); transform:translateX(-6px); }
+    100% { clip-path:inset(45% 0 30% 0); transform:translateX(3px);  } 
+}
+
+@keyframes fadeIn 
+{ 
+    from { opacity:0; } to { opacity:1; } 
+}
